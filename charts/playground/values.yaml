@@ -5,7 +5,7 @@ replicaCount: 2
 
 image:
   repository: wil42/playground
-  tag: v1
+  tag: v2
   pullPolicy: IfNotPresent
 
 containerPort: 8888
