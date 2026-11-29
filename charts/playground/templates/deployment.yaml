@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "playground.fullname" . }}
+  labels:
+    {{- include "playground.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
+  strategy:
+    {{- toYaml .Values.strategy | nindent 4 }}
+  selector:
+    matchLabels:
+       {{- include "playground.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+         {{- include "playground.labels" . | nindent 8 }}
+    spec:
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      containers:
+        - name: playground
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.containerPort }}
+              protocol: TCP
+          readinessProbe:
+             {{- toYaml .Values.readinessProbe | nindent 12 }}
+          livenessProbe:
+             {{- toYaml .Values.livenessProbe | nindent 12 }}
+          lifecycle:
+             preStop:
+               sleep:
+                 seconds: {{ .Values.preStopSleepSeconds }}
+          resources:
+             {{- toYaml .Values.resources | nindent 12 }}
+         
