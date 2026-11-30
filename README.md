@@ -35,6 +35,12 @@ lmilando-iot-conf/
 ```bash
 sudo kubectl apply -n argocd -f argocd/applications/playground.yaml
 ```
+
+## Check pods
+```bash
+ sudo kubectl -n playground get pods
+ sudo kubectl -n playground exec -it deploy/playground -- sh
+```
 ## Deploy a new version
 
 Modify `charts/playground/values.yaml`

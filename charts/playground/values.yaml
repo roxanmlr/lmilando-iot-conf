@@ -50,3 +50,11 @@ livenessProbe:
   periodSeconds: 10
   timeoutSeconds: 2
   failureThreshold: 3
+
+# Acces depuis l'exterieur du cluster via Traefik (Ingress Controller integre a K3s).
+ingress:
+  enabled: true
+  className: traefik
+  host: ""
+  path: /
+  pathType: Prefix
