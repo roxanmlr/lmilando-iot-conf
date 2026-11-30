@@ -10,11 +10,9 @@ spec:
   source:
      repoURL: https://github.com/roxanmlr/lmilando-iot-conf.git
      targetRevision: main
-     path: charts/playground
-     helm:
-        releaseName: playground
-        valueFiles:
-          - values.yaml
+     path: manifests/playground
+     directory:
+       recurse: false
   destination:
      server: https://kubernetes.default.svc
      namespace: playground
