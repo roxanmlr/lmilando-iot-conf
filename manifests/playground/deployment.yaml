@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: playground
+  name: wil-playground
   labels:
     app.kubernetes.io/name: playground
     app.kubernetes.io/instance: playground
@@ -26,7 +26,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: playground
-          image: wil42/playground:v2
+          image: wil42/playground:v1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

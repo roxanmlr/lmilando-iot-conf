@@ -9,23 +9,34 @@ The images are in Docker Hub: [`wil42/playground`](https://hub.docker.com/r/wil4
 
 ## Structure
 ```text
-lmilando-iot-conf/
-├── README.md
-├── argocd/
-│   └── applications/
-│       └── playground.yaml      # Argo CD's Application
-└── charts/
-    └── playground/
-        ├── Chart.yaml           # Chart Metadata
-        ├── values.yaml          # Values 
-        └── templates/
-            ├── _helpers.tpl     # Names and labels 
-            ├── deployment.yaml  # Deployment playground
-            └── service.yaml     # Service ClusterIP (port 8888)
+.
+├── confs
+│   ├── argocd
+│   │   └── applications
+│   │       └── playground.yaml
+│   ├── manifests
+│   │   └── playground
+│   │       ├── deployment.yaml
+│   │       ├── ingress.yaml
+│   │       └── service.yaml
+│   └── README.md
+└── scripts
+    ├── 00_install_docker.sh
+    ├── 01_install_kubectl.sh
+    ├── 02_install_k3d.sh
+    ├── 05_create_dev_cluster.sh
+    ├── 10_kubectl_check.sh
+    ├── 11_install_argo_cd.sh
+    ├── 12_launch_argo_cd.sh
+    ├── 13_show_password.sh
+    ├── 14_open_tunnel.sh
+    ├── 15_test_tunnel.sh
+    ├── 16_install_argocd_cli.sh
+    └── 17_argocd_cli_test.sh
 ```
 1. Argo CD read this repo
-1. then it generate manifests with Helm
-1. It compares desired state with cluster state, every ~3 min
+1. then it read the plain manifests in manifests/playground
+1. It compares desired state with cluster state, every ~45 s
 1. If it's different, then it synchronizes
 
 
@@ -45,20 +56,19 @@ sudo kubectl apply -n argocd -f argocd/applications/playground.yaml
 
 ## Check pods
 ```bash
- sudo kubectl -n playground get pods
- sudo kubectl -n playground exec -it deploy/playground -- sh
+ sudo kubectl -n dev get pods
+ sudo kubectl -n dev exec -it deploy/wil-playground -- sh
 ```
 ## Deploy a new version
 
-Modify `charts/playground/values.yaml`
+Modify `manifests/playground/deployment.yaml`
 ```yaml
-image:
-  tag: v2
+image: wil42/playground:v2
 ```
 
 then :
 ```bash
-git add charts/playground/values.yaml
+git add manifests/playground/deployment.yaml
 git commit -m "Deploy playground v2"
 git push origin main
 ```
@@ -68,8 +78,7 @@ No commands `kubectl apply`, `helm upgrade` or `argocd app sync` are necessary.
 ## Rewinding
 ```bash
 sudo kubectl -n argocd get application playground
-sudo kubectl -n playground get deploy playground -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
-sudo kubectl -n playground port-forward svc playground 8888:8888
+sudo kubectl -n dev get deploy wil-playground -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
 curl http://localhost:8888/
 ```
 
