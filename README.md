@@ -31,6 +31,13 @@ lmilando-iot-conf/
 
 # Instructions
 
+## Config repo
+Put all files in conf/ directory in a github repo
+The choosen repo for our project is https://github.com/roxanmlr/lmilando-iot-conf
+
+## Init
+Launch all scripts in the scripts/ directory
+
 ## Bootstrap
 ```bash
 sudo kubectl apply -n argocd -f argocd/applications/playground.yaml
@@ -64,4 +71,9 @@ sudo kubectl -n argocd get application playground
 sudo kubectl -n playground get deploy playground -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
 sudo kubectl -n playground port-forward svc playground 8888:8888
 curl http://localhost:8888/
+```
+
+## Cleaning
+```bash
+sudo k3d cluster delete dev-cluster
 ```
